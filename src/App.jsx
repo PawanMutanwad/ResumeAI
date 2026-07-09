@@ -1,14 +1,44 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
+
+import Home from "@/pages/Home/Home";
+import Dashboard from "@/components/dashboard/Dashboard";
+
+import { ResumeProvider } from "@/context/ResumeContext";
+
 function App() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <h1 className="text-5xl font-bold text-center pt-20">
-        ResumeAI 🚀
-      </h1>
+    <BrowserRouter>
+      <ResumeProvider>
+        <div className="min-h-screen bg-slate-950 text-white flex flex-col">
 
-      <p className="text-center text-slate-400 mt-5">
-        Agentic AI Resume Analyzer
-      </p>
-    </div>
+          <Navbar />
+
+          <main className="flex-1">
+
+            <Routes>
+
+              <Route
+                path="/"
+                element={<Home />}
+              />
+
+              <Route
+                path="/dashboard"
+                element={<Dashboard />}
+              />
+
+            </Routes>
+
+          </main>
+
+          <Footer />
+
+        </div>
+      </ResumeProvider>
+    </BrowserRouter>
   );
 }
 
